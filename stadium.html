@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVEDEX — Matchday '26 Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#06120c; --panel:#0a1d12; --panel2:#0c241699;
+  --pitch:#0e2c1b; --pitch2:#10331f;
+  --chalk:#e8f5ec; --chalk-dim:#7da78c;
+  --gold:#f3c64e; --gold-deep:#caa12f;
+  --up:#2fe07a; --down:#ff4d5e;
+  --line:#1c3b29;
+  font-size:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:
+    radial-gradient(900px 420px at 12% -10%, rgba(243,198,78,.10), transparent 60%),
+    radial-gradient(900px 420px at 88% -10%, rgba(243,198,78,.10), transparent 60%),
+    radial-gradient(1400px 700px at 50% 120%, #0c2917 0%, transparent 65%),
+    var(--night);
+  color:var(--chalk); font-family:Inter,sans-serif; min-height:100vh; overflow-x:hidden;
+}
+.mono{font-family:"JetBrains Mono",monospace}
+.osw{font-family:Oswald,sans-serif}
+
+/* ---------- top nav ---------- */
+header{display:flex;align-items:center;gap:22px;padding:10px 18px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#0a1f13,#081a10)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Oswald;font-weight:700;font-size:19px;letter-spacing:.06em}
+.logo .ball{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--chalk) 0 60deg,#0a0a0a 60deg 120deg,var(--chalk) 120deg 180deg,#0a0a0a 180deg 240deg,var(--chalk) 240deg 300deg,#0a0a0a 300deg);box-shadow:0 0 12px rgba(243,198,78,.5)}
+.wc-badge{font-family:Oswald;font-size:10px;letter-spacing:.18em;background:linear-gradient(135deg,var(--gold),#fff0c0 50%,var(--gold-deep));color:#231a02;padding:3px 9px;border-radius:4px;font-weight:600}
+nav{display:flex;gap:4px}
+nav a{padding:7px 12px;border-radius:7px;color:var(--chalk-dim);font-size:13.5px;font-weight:500}
+nav a:hover,nav a.on{color:var(--chalk);background:#11301e}
+.spacer{flex:1}
+.chip{display:flex;align-items:center;gap:7px;background:#0d2516;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:12px;color:var(--chalk-dim)}
+.chip b{color:var(--gold)}
+a{text-decoration:none;color:inherit}
+
+/* ---------- scoreboard ---------- */
+.scoreboard{display:flex;align-items:stretch;gap:0;margin:14px 18px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  background:linear-gradient(180deg,#0c2315,#091c10)}
+.sb-team{display:flex;align-items:center;gap:14px;padding:14px 22px;flex:1}
+.sb-team.right{justify-content:flex-end}
+.sb-name{font-family:Oswald;font-weight:600;font-size:22px;letter-spacing:.1em}
+.sb-name small{display:block;font-size:10px;letter-spacing:.22em;color:var(--chalk-dim)}
+.sb-score{font-family:Oswald;font-size:38px;font-weight:700;padding:0 10px}
+.sb-score.up{color:var(--up)} .sb-score.down{color:var(--down)}
+.sb-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 26px;background:#07160d;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.sb-clock{font-family:"JetBrains Mono";font-size:21px;font-weight:700;color:var(--gold)}
+.sb-mid small{font-size:9px;letter-spacing:.24em;color:var(--chalk-dim);text-transform:uppercase;margin-top:3px}
+.sb-price{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 30px;border-left:1px solid var(--line)}
+.sb-price .px{font-family:Oswald;font-size:34px;font-weight:700;color:var(--up);text-shadow:0 0 18px rgba(47,224,122,.4)}
+.sb-price small{font-size:10px;letter-spacing:.2em;color:var(--chalk-dim)}
+
+/* ---------- stat strip ---------- */
+.stats{display:flex;gap:26px;margin:10px 18px;padding:9px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);flex-wrap:wrap}
+.stat{font-size:11px;color:var(--chalk-dim)}
+.stat b{display:block;font-family:"JetBrains Mono";font-size:13px;color:var(--chalk);font-weight:500;margin-top:1px}
+.stat b.up{color:var(--up)} .stat b.gold{color:var(--gold)}
+
+/* ---------- main grid ---------- */
+.grid{display:grid;grid-template-columns:1fr 285px 305px;gap:10px;margin:0 18px 10px}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.p-head{display:flex;align-items:center;gap:14px;padding:10px 14px;border-bottom:1px solid var(--line);font-family:Oswald;letter-spacing:.14em;font-size:12px;color:var(--chalk-dim);text-transform:uppercase}
+.p-head .live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:10px;color:var(--down)}
+.p-head .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--down);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* pitch chart */
+.pitch{position:relative;height:430px;
+  background:repeating-linear-gradient(90deg,var(--pitch) 0 70px,var(--pitch2) 70px 140px)}
+.pitch::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%, transparent 118px, rgba(232,245,236,.13) 119px, rgba(232,245,236,.13) 121px, transparent 122px),
+  linear-gradient(rgba(232,245,236,.13),rgba(232,245,236,.13)) 50% 0/2px 100% no-repeat;
+  pointer-events:none}
+.pitch svg{position:absolute;inset:0;width:100%;height:100%}
+.goal-flag{position:absolute;top:14px;left:16px;font-family:Oswald;font-size:11px;letter-spacing:.2em;background:rgba(243,198,78,.14);border:1px solid rgba(243,198,78,.4);color:var(--gold);padding:4px 10px;border-radius:6px}
+.chart-tools{display:flex;gap:2px;padding:7px 12px;border-top:1px solid var(--line);font-family:"JetBrains Mono";font-size:10.5px;color:var(--chalk-dim)}
+.chart-tools span{padding:4px 9px;border-radius:6px;cursor:pointer}
+.chart-tools span.on{background:#143521;color:var(--chalk)}
+
+/* order book = match feed */
+.book{font-family:"JetBrains Mono";font-size:11.5px}
+.book-row{display:flex;justify-content:space-between;padding:3.5px 14px;position:relative}
+.book-row .depth{position:absolute;right:0;top:0;bottom:0;opacity:.13}
+.book-row.ask .depth{background:var(--down)} .book-row.bid .depth{background:var(--up)}
+.book-row.ask .px{color:var(--down)} .book-row.bid .px{color:var(--up)}
+.book-row .qty{color:var(--chalk-dim)}
+.book-last{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 0;margin:4px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);font-family:Oswald;font-size:19px;color:var(--up)}
+.book-last small{font-family:"JetBrains Mono";font-size:10px;color:var(--chalk-dim)}
+.possession{padding:10px 14px}
+.possession .bar{display:flex;height:9px;border-radius:5px;overflow:hidden;margin-top:6px}
+.possession .bar i{display:block;height:100%}
+.possession .lbl{display:flex;justify-content:space-between;font-family:Oswald;font-size:10px;letter-spacing:.18em;color:var(--chalk-dim)}
+
+/* order form = team sheet */
+.form{padding:14px}
+.tabs{display:flex;gap:4px;background:#07160d;padding:4px;border-radius:9px;margin-bottom:14px}
+.tabs span{flex:1;text-align:center;padding:7px 0;border-radius:7px;font-family:Oswald;font-size:12px;letter-spacing:.1em;color:var(--chalk-dim);cursor:pointer}
+.tabs span.on{background:#143521;color:var(--chalk)}
+.row2{display:flex;gap:8px;margin-bottom:10px}
+.sel{flex:1;background:#0d2516;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--chalk);display:flex;justify-content:space-between;align-items:center}
+.sel small{color:var(--chalk-dim)}
+.amount{background:#07160d;border:1px solid var(--line);border-radius:9px;padding:11px 12px;display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:12px;color:var(--chalk-dim);margin-bottom:12px}
+.slider{position:relative;height:26px;margin:0 4px 12px}
+.slider .track{position:absolute;top:11px;left:0;right:0;height:3px;background:#1c3b29;border-radius:2px}
+.slider .knob{position:absolute;top:5px;left:0;width:15px;height:15px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(243,198,78,.6)}
+.slider .ticks{position:absolute;top:24px;left:0;right:0;display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:8.5px;color:var(--chalk-dim)}
+.kv{display:flex;justify-content:space-between;font-size:11px;color:var(--chalk-dim);padding:3px 2px}
+.kv b{font-family:"JetBrains Mono";font-weight:500;color:var(--chalk)}
+.cta{display:flex;gap:8px;margin:14px 0 6px}
+.btn{flex:1;border:none;border-radius:10px;padding:13px 0;font-family:Oswald;font-size:14px;letter-spacing:.1em;font-weight:600;cursor:pointer;text-transform:uppercase}
+.btn.long{background:linear-gradient(180deg,#35e981,#19b65b);color:#04250f;box-shadow:0 6px 18px rgba(47,224,122,.3)}
+.btn.short{background:linear-gradient(180deg,#ff5d6d,#e02e44);color:#fff;box-shadow:0 6px 18px rgba(255,77,94,.25)}
+.fanzone{margin-top:12px;border-radius:11px;padding:13px 14px;background:linear-gradient(135deg,#143d22,#0b2a16 60%),radial-gradient(220px 80px at 110% -20%,rgba(243,198,78,.35),transparent);border:1px solid rgba(243,198,78,.35);position:relative;overflow:hidden}
+.fanzone h4{font-family:Oswald;font-size:13px;letter-spacing:.08em;color:var(--gold);margin-bottom:3px}
+.fanzone p{font-size:11px;color:var(--chalk-dim);line-height:1.5}
+
+/* positions = bench */
+.bench{margin:0 18px 10px}
+.bench .p-head span.t{cursor:pointer;color:var(--chalk-dim)} .bench .p-head span.t.on{color:var(--chalk)}
+.bench-empty{padding:34px 0;text-align:center;color:var(--chalk-dim);font-size:12.5px}
+.bench-empty .osw{font-size:15px;letter-spacing:.14em;color:var(--chalk);display:block;margin-bottom:4px}
+
+/* footer fixtures */
+.fixtures{display:flex;align-items:center;gap:0;border-top:1px solid var(--line);background:#081a10;padding:0 18px;height:38px;overflow:hidden}
+.fx-label{font-family:Oswald;font-size:10px;letter-spacing:.22em;color:var(--gold);padding-right:16px;border-right:1px solid var(--line);white-space:nowrap}
+.fx-track{display:flex;gap:30px;padding-left:16px;white-space:nowrap;animation:fx 40s linear infinite;font-family:"JetBrains Mono";font-size:11px}
+@keyframes fx{to{transform:translateX(-50%)}}
+.fx{color:var(--chalk-dim)} .fx b{color:var(--chalk);font-weight:500}
+.fx .w{color:var(--up)} .fx .l{color:var(--down)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span class="ball"></span>EVEDEX <span class="wc-badge">MATCHDAY '26</span></div>
+  <nav>
+    <a class="on" href="#">Trade</a><a href="#">Affiliate</a><a href="#">Academy</a><a href="#">Competitions</a><a href="#">EVE Token</a><a href="#">Vaults</a><a href="#">More</a>
+  </nav>
+  <div class="spacer"></div>
+  <div class="chip">★ <b>11,658.26</b> pts</div>
+  <div class="chip">IM <b style="color:#2fe07a">25.3%</b>&nbsp; MM <b style="color:#2fe07a">3.9%</b></div>
+  <div class="chip">Assets</div>
+  <div class="chip">⚽ HALK</div>
+</header>
+
+<!-- scoreboard -->
+<section class="scoreboard">
+  <div class="sb-team">
+    <div class="sb-name osw">BULLS<small>LONG SIDE</small></div>
+    <div class="sb-score up osw">52</div>
+  </div>
+  <div class="sb-mid">
+    <div class="sb-clock">06:42:43</div>
+    <small>Funding · Match Clock</small>
+  </div>
+  <div class="sb-team right">
+    <div class="sb-score down osw">48</div>
+    <div class="sb-name osw" style="text-align:right">BEARS<small style="text-align:right">SHORT SIDE</small></div>
+  </div>
+  <div class="sb-price">
+    <span class="px">62,659.8</span>
+    <small>BTCUSD · 200x PERP</small>
+  </div>
+</section>
+
+<!-- stats -->
+<div class="stats">
+  <div class="stat">Index Price<b>62,683.4</b></div>
+  <div class="stat">24H Change<b class="up">↑745.1 · +1.2%</b></div>
+  <div class="stat">24H High<b>63,233.5</b></div>
+  <div class="stat">24H Low<b>61,074.5</b></div>
+  <div class="stat">24H Volume · BTC<b>3,612.23</b></div>
+  <div class="stat">Funding Rate<b class="gold">0.0100%</b></div>
+  <div class="stat">Open Interest · BTC<b>138.4</b></div>
+  <div class="stat">Venue<b class="gold">Estadio Azteca · Group A</b></div>
+</div>
+
+<!-- main grid -->
+<div class="grid">
+
+  <!-- chart / pitch -->
+  <div class="panel">
+    <div class="p-head">First Half — BTCUSD · 1D <span class="live">Live</span></div>
+    <div class="pitch">
+      <span class="goal-flag">⚽ GOAL ZONE 63,233.5</span>
+      <svg id="chart" viewBox="0 0 860 430" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="chart-tools">
+      <span>1s</span><span>1m</span><span>5m</span><span>15m</span><span>1h</span><span>4h</span><span class="on">1d</span><span>1w</span><span style="margin-left:auto">18:17 UTC+3 · auto</span>
+    </div>
+  </div>
+
+  <!-- order book / match feed -->
+  <div class="panel">
+    <div class="p-head">Match Feed · Order Book</div>
+    <div class="book" id="asks"></div>
+    <div class="book-last">↑ 62,659.8 <small>flag 62,662.7</small></div>
+    <div class="book" id="bids"></div>
+    <div class="possession">
+      <div class="lbl"><span>POSSESSION B 52%</span><span>48% S</span></div>
+      <div class="bar"><i style="flex:52;background:var(--up)"></i><i style="flex:48;background:var(--down)"></i></div>
+    </div>
+  </div>
+
+  <!-- order form / team sheet -->
+  <div class="panel">
+    <div class="form">
+      <div class="tabs"><span class="on">Market</span><span>Limit</span><span>Stop-limit</span></div>
+      <div class="row2">
+        <div class="sel">Cross <small>▾</small></div>
+        <div class="sel">100x <small>▾</small></div>
+      </div>
+      <div class="amount"><span>0</span><span>Max</span></div>
+      <div class="slider">
+        <div class="track"></div><div class="knob"></div>
+        <div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      </div>
+      <div class="kv"><span>Value</span><b>-- / -- USD</b></div>
+      <div class="kv"><span>Liq. Price</span><b>-- / -- USD</b></div>
+      <div class="kv"><span>Max long / short</span><b>0.011 / 0.011 BTC</b></div>
+      <div class="cta">
+        <button class="btn long">⚽ Go Long</button>
+        <button class="btn short">🟥 Go Short</button>
+      </div>
+      <div class="kv"><span>Margin Balance</span><b>35.12 USDT</b></div>
+      <div class="kv"><span>Available</span><b>26.24 USDT</b></div>
+      <div class="fanzone">
+        <h4>🏆 WORLD CUP FAN ZONE</h4>
+        <p>Trade during any '26 match and climb the supporters' leaderboard. Top fans lift the Golden Boot bonus.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- bench -->
+<div class="panel bench">
+  <div class="p-head">
+    <span class="t on">Positions</span><span class="t">Open Orders</span><span class="t">Order History</span><span class="t">Trade History</span>
+  </div>
+  <div class="bench-empty">
+    <span class="osw">YOUR BENCH IS EMPTY</span>
+    No players on the pitch — open a position to start the match.
+  </div>
+</div>
+
+<!-- fixtures ticker -->
+<div class="fixtures">
+  <span class="fx-label">GROUP STAGE · LIVE PAIRS</span>
+  <div class="fx-track" id="fixtures"></div>
+</div>
+
+<script>
+/* deterministic candle chart */
+(function(){
+  const svg=document.getElementById('chart');
+  let seed=42; const rnd=()=> (seed=(seed*16807)%2147483647)/2147483647;
+  const n=56, W=860, H=430, pad=18;
+  let px=61480, data=[];
+  for(let i=0;i<n;i++){
+    const drift=Math.sin(i/7)*220+(rnd()-.48)*900;
+    const o=px, c=px+drift, h=Math.max(o,c)+rnd()*420, l=Math.min(o,c)-rnd()*420;
+    data.push({o,c,h,l}); px=c;
+  }
+  // pin the close to screenshot price
+  const last=data[n-1]; last.c=62659.8; last.h=Math.max(last.h,62800);
+  const min=Math.min(...data.map(d=>d.l)), max=Math.max(...data.map(d=>d.h));
+  const y=v=>pad+(H-2*pad)*(1-(v-min)/(max-min));
+  const bw=(W-2*pad)/n;
+  let s='';
+  data.forEach((d,i)=>{
+    const x=pad+i*bw+bw/2, up=d.c>=d.o, col=up?'#2fe07a':'#ff4d5e';
+    s+=`<line x1="${x}" y1="${y(d.h)}" x2="${x}" y2="${y(d.l)}" stroke="${col}" stroke-width="1.2"/>`;
+    s+=`<rect x="${x-bw*0.32}" y="${y(Math.max(d.o,d.c))}" width="${bw*0.64}" height="${Math.max(2,Math.abs(y(d.o)-y(d.c)))}" fill="${col}" rx="1"/>`;
+  });
+  // MA line
+  let pts='';
+  data.forEach((d,i)=>{const a=data.slice(Math.max(0,i-6),i+1);const m=a.reduce((q,r)=>q+r.c,0)/a.length;pts+=`${pad+i*bw+bw/2},${y(m)} `;});
+  s+=`<polyline points="${pts}" fill="none" stroke="#f3c64e" stroke-width="1.6" opacity=".85"/>`;
+  s+=`<line x1="0" y1="${y(62659.8)}" x2="${W}" y2="${y(62659.8)}" stroke="#e8f5ec" stroke-dasharray="5 5" opacity=".5"/>`;
+  s+=`<text x="${W-8}" y="${y(62659.8)-6}" fill="#f3c64e" font-size="11" font-family="JetBrains Mono" text-anchor="end">62,659.8</text>`;
+  svg.innerHTML=s;
+})();
+
+/* order book rows */
+(function(){
+  const asks=[[62686.1,8.579],[62676.7,12.704],[62674.8,12.210],[62672.9,11.297],[62671.0,10.627],[62669.1,1.033],[62667.3,0.223],[62665.4,4.093]];
+  const bids=[[62656.6,0.902],[62654.7,4.786],[62652.8,4.384],[62650.9,6.902],[62649.0,7.532],[62647.2,8.035],[62645.3,10.326],[62643.4,11.048]];
+  const mk=(rows,cls)=>rows.map(([p,q])=>`<div class="book-row ${cls}"><span class="depth" style="width:${Math.min(92,q*7)}%"></span><span class="px">${p.toLocaleString(undefined,{minimumFractionDigits:1})}</span><span class="qty">${q.toFixed(3)}</span></div>`).join('');
+  document.getElementById('asks').innerHTML=mk(asks,'ask');
+  document.getElementById('bids').innerHTML=mk(bids,'bid');
+})();
+
+/* fixtures ticker */
+(function(){
+  const pairs=[['BTCUSD','+1.2','w'],['ETHUSD','+0.29','w'],['WLDUSD','-1.72','l'],['SOLUSD','+1.35','w'],['CLUSD','+0.4','w'],['XAGUSD','-0.54','l'],['XRPUSD','-0.82','l'],['DOGEUSD','+0.75','w'],['ENAUSD','-2.49','l'],['BNBUSD','+1.1','w'],['HYPEUSD','-0.32','l'],['NEARUSD','-3.34','l']];
+  const html=pairs.map(([p,c,r])=>`<span class="fx"><b>${p}</b> <span class="${r}">${c}%</span></span>`).join('');
+  document.getElementById('fixtures').innerHTML=html+html;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVEDEX — 3 Redesign Concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d0e12;color:#f0f0f2;font-family:Inter,sans-serif;min-height:100vh;display:grid;place-items:center;padding:40px}
+.wrap{max-width:1080px;text-align:center}
+.mono{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7a7d88}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.03em;margin:14px 0 8px}
+p.sub{color:#9a9da8;margin-bottom:36px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+a.card{display:block;border-radius:18px;padding:26px 22px;text-align:left;text-decoration:none;color:inherit;border:1px solid #23242c;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+a.card:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+a.card .n{font-family:"JetBrains Mono";font-size:10px;letter-spacing:.2em;color:#8a8d98}
+a.card h2{font-size:20px;margin:8px 0 6px;letter-spacing:-.01em}
+a.card p{font-size:13px;color:#a0a3ae;line-height:1.55}
+.c1{background:linear-gradient(160deg,#0a1f13,#06120c);border-color:#1c3b29!important}
+.c1 h2{color:#2fe07a}
+.c2{background:linear-gradient(160deg,#f5f6f8,#e9ebf0);color:#101216!important}
+.c2 .n{color:#828896}.c2 h2{color:#2b50c8}.c2 p{color:#5a5f6a}
+.c3{background:linear-gradient(160deg,#1c1812,#0b0b0e);border-color:#3a2f15!important}
+.c3 h2{color:#e8c45a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="mono">EVEDEX × WORLD CUP '26 — exchange page redesign concepts</span>
+  <h1>Three looks for the same terminal</h1>
+  <p class="sub">Same layout, same data, three completely different identities. Click to open.</p>
+  <div class="cards">
+    <a class="card c1" href="stadium.html">
+      <span class="n">CONCEPT 01</span>
+      <h2>Matchday '26 ⚽</h2>
+      <p>Full World Cup theme — stadium night greens, floodlights, scoreboard with Bulls vs Bears, the chart on a striped pitch, funding as the match clock.</p>
+    </a>
+    <a class="card c2" href="daylight.html">
+      <span class="n">CONCEPT 02</span>
+      <h2>Daylight</h2>
+      <p>The light mode no perp DEX dares to ship — white cards, soft shadows, calm blue, fintech-clean. A subtle Trading Cup promo keeps the football spirit.</p>
+    </a>
+    <a class="card c3" href="golden.html">
+      <span class="n">CONCEPT 03</span>
+      <h2>Golden Hour 🏆</h2>
+      <p>Broadcast-graphics energy — carbon black, champagne-gold trophy accents, italic display type, skewed lower-third ticker. Champions-final mood.</p>
+    </a>
+  </div>
+</div>
+</body>
+</html>

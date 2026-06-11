@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVEDEX — Golden Hour Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,400;0,600;1,600;1,800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0e; --panel:#121217; --panel2:#16161c; --line:#23232c;
+  --ink:#f2efe6; --muted:#8e8d97; --faint:#55545e;
+  --gold:#e8c45a; --gold-hi:#fff0bf; --gold-deep:#a87f23;
+  --up:#00e07a; --down:#ff3b5c;
+  font-size:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:
+    radial-gradient(1100px 480px at 50% -16%, rgba(232,196,90,.13), transparent 60%),
+    repeating-linear-gradient(115deg, transparent 0 220px, rgba(255,255,255,.012) 220px 221px),
+    var(--bg);
+  color:var(--ink); font-family:Inter,sans-serif; min-height:100vh; overflow-x:hidden;
+}
+.saira{font-family:Saira,sans-serif}
+.mono{font-family:"JetBrains Mono",monospace}
+a{text-decoration:none;color:inherit}
+.gold-text{background:linear-gradient(110deg,var(--gold-deep),var(--gold) 35%,var(--gold-hi) 50%,var(--gold) 65%,var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sheen 5s linear infinite}
+@keyframes sheen{to{background-position:200% 0}}
+
+/* nav */
+header{display:flex;align-items:center;gap:22px;padding:11px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#101014,#0c0c10)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Saira;font-style:italic;font-weight:800;font-size:19px;letter-spacing:.02em}
+.trophy{width:26px;height:26px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--gold-deep));border-radius:7px;color:#1d1503;font-size:14px;transform:skewX(-6deg)}
+.champ{font-family:Saira;font-style:italic;font-size:9.5px;letter-spacing:.2em;font-weight:600;color:var(--gold);border:1px solid var(--gold-deep);padding:3px 9px;border-radius:4px;transform:skewX(-6deg)}
+nav{display:flex;gap:2px}
+nav a{padding:7px 13px;border-radius:8px;color:var(--muted);font-size:13.5px;font-weight:500}
+nav a:hover{color:var(--ink);background:#1a1a21}
+nav a.on{color:var(--gold);background:#1c1812}
+.spacer{flex:1}
+.chip{display:flex;align-items:center;gap:7px;background:var(--panel2);border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:12px;color:var(--muted)}
+.chip b{color:var(--gold);font-family:"JetBrains Mono";font-weight:500}
+
+/* headline strip */
+.headline{display:flex;align-items:center;gap:24px;margin:14px 20px 10px;padding:13px 20px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(110deg,#17130a 0%,#121217 35%);position:relative;overflow:hidden;flex-wrap:wrap}
+.headline::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--gold-hi),var(--gold-deep))}
+.h-pair{display:flex;align-items:center;gap:12px}
+.h-pair .coin{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:16px;transform:skewX(-6deg);background:linear-gradient(135deg,#f7931a,#9a5b10)}
+.h-pair h1{font-family:Saira;font-style:italic;font-weight:800;font-size:21px;letter-spacing:.02em}
+.h-pair small{display:block;font-family:"JetBrains Mono";font-size:9.5px;letter-spacing:.18em;color:var(--muted);font-style:normal}
+.h-px{font-family:Saira;font-style:italic;font-weight:800;font-size:34px;color:var(--up);text-shadow:0 0 24px rgba(0,224,122,.35)}
+.h-stat{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.h-stat b{display:block;font-family:"JetBrains Mono";font-size:12.5px;color:var(--ink);font-weight:500;margin-top:2px}
+.h-stat b.up{color:var(--up)} .h-stat b.gold{color:var(--gold)}
+
+/* grid */
+.grid{display:grid;grid-template-columns:1fr 285px 310px;gap:11px;margin:0 20px 11px}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.p-head{display:flex;align-items:center;gap:12px;padding:10px 15px;border-bottom:1px solid var(--line)}
+.p-head .lbl{font-family:Saira;font-style:italic;font-weight:600;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.p-head .lbl b{color:var(--gold)}
+.p-head .live{margin-left:auto;display:flex;align-items:center;gap:6px;font-family:"JetBrains Mono";font-size:9.5px;color:var(--down)}
+.p-head .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--down);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* chart */
+.chartwrap{position:relative;height:430px;background:
+  linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/100% 54px}
+.chartwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.replay{position:absolute;top:12px;left:14px;font-family:Saira;font-style:italic;font-weight:600;font-size:10px;letter-spacing:.22em;color:#1d1503;background:linear-gradient(110deg,var(--gold),var(--gold-hi));padding:4px 12px;border-radius:4px;transform:skewX(-8deg)}
+.tf{display:flex;gap:2px;padding:7px 12px;border-top:1px solid var(--line);font-family:"JetBrains Mono";font-size:10.5px;color:var(--muted)}
+.tf span{padding:4px 10px;border-radius:6px;cursor:pointer}
+.tf span.on{background:#1c1812;color:var(--gold)}
+
+/* book */
+.book{font-family:"JetBrains Mono";font-size:11.5px}
+.book-row{display:flex;justify-content:space-between;padding:3.5px 15px;position:relative}
+.book-row .depth{position:absolute;right:0;top:0;bottom:0;opacity:.12;transform:skewX(-12deg);transform-origin:right}
+.book-row.ask .depth{background:var(--down)} .book-row.bid .depth{background:var(--up)}
+.book-row.ask .px{color:var(--down)} .book-row.bid .px{color:var(--up)}
+.book-row .qty{color:var(--muted)}
+.book-last{display:flex;align-items:baseline;justify-content:center;gap:9px;padding:10px 0;margin:4px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:Saira;font-style:italic;font-weight:800}
+.book-last .v{font-size:19px;color:var(--up)}
+.book-last small{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-size:10px;color:var(--muted)}
+.ratio{padding:11px 15px}
+.ratio .bar{display:flex;height:8px;overflow:hidden;margin-top:6px;transform:skewX(-12deg);border-radius:2px;gap:2px}
+.ratio .bar i{display:block}
+.ratio .lbl{display:flex;justify-content:space-between;font-family:Saira;font-style:italic;font-size:9.5px;letter-spacing:.2em;color:var(--muted)}
+
+/* form */
+.form{padding:15px}
+.tabs{display:flex;gap:4px;background:#0d0d11;padding:4px;border-radius:9px;margin-bottom:13px}
+.tabs span{flex:1;text-align:center;padding:7px 0;border-radius:7px;font-family:Saira;font-style:italic;font-weight:600;font-size:11.5px;letter-spacing:.08em;color:var(--muted);cursor:pointer}
+.tabs span.on{background:linear-gradient(110deg,#1c1812,#221c12);color:var(--gold)}
+.row2{display:flex;gap:8px;margin-bottom:10px}
+.sel{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:12px;display:flex;justify-content:space-between}
+.sel small{color:var(--faint)}
+.amount{background:#0d0d11;border:1px solid var(--line);border-radius:9px;padding:11px 12px;display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:12px;color:var(--muted);margin-bottom:11px}
+.amount b{color:var(--gold)}
+.slider{position:relative;height:26px;margin:0 4px 10px}
+.slider .track{position:absolute;top:11px;left:0;right:0;height:3px;background:var(--line)}
+.slider .knob{position:absolute;top:4px;left:0;width:16px;height:16px;border-radius:4px;transform:rotate(45deg);background:linear-gradient(135deg,var(--gold-hi),var(--gold-deep));box-shadow:0 0 12px rgba(232,196,90,.5)}
+.slider .ticks{position:absolute;top:24px;left:0;right:0;display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:8.5px;color:var(--faint)}
+.kv{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);padding:3px 2px}
+.kv b{font-family:"JetBrains Mono";font-weight:500;color:var(--ink)}
+.cta{display:flex;gap:9px;margin:13px 0 7px}
+.btn{flex:1;border:none;padding:13px 0;font-family:Saira;font-style:italic;font-weight:800;font-size:13.5px;letter-spacing:.06em;cursor:pointer;text-transform:uppercase;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.btn.long{background:linear-gradient(110deg,#00ce70,#00e07a);color:#03240f;box-shadow:0 6px 20px rgba(0,224,122,.25)}
+.btn.short{background:linear-gradient(110deg,#ff3b5c,#d92044);color:#fff;box-shadow:0 6px 20px rgba(255,59,92,.22)}
+.acct{display:flex;gap:8px;margin-top:9px}
+.btn2{flex:1;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:9px;padding:10px 0;font-size:12.5px;font-weight:600;cursor:pointer}
+.btn2.gold{background:linear-gradient(110deg,var(--gold),var(--gold-hi) 60%,var(--gold));border:none;color:#1d1503}
+.final-card{margin-top:12px;border-radius:12px;padding:13px 15px;border:1px solid var(--gold-deep);background:linear-gradient(135deg,#1c1812,#121217 70%);position:relative;overflow:hidden}
+.final-card::after{content:"🏆";position:absolute;right:-4px;bottom:-12px;font-size:54px;opacity:.16;transform:rotate(-10deg)}
+.final-card h4{font-family:Saira;font-style:italic;font-weight:800;font-size:13px;letter-spacing:.06em;margin-bottom:3px}
+.final-card p{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* positions */
+.positions{margin:0 20px 11px}
+.positions .p-head span.t{font-family:Saira;font-style:italic;font-weight:600;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.positions .p-head span.t.on{color:var(--gold)}
+.pos-empty{padding:34px 0;text-align:center;color:var(--muted);font-size:12.5px}
+.pos-empty b{display:block;font-family:Saira;font-style:italic;font-weight:800;font-size:15px;letter-spacing:.1em;color:var(--ink);margin-bottom:4px;text-transform:uppercase}
+
+/* lower third */
+.lower3{display:flex;align-items:center;margin:0 20px 16px;height:42px;overflow:hidden;position:relative}
+.l3-tag{font-family:Saira;font-style:italic;font-weight:800;font-size:11px;letter-spacing:.2em;color:#1d1503;background:linear-gradient(110deg,var(--gold),var(--gold-hi));padding:0 22px 0 16px;height:100%;display:flex;align-items:center;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);z-index:2;white-space:nowrap}
+.l3-body{flex:1;height:100%;background:var(--panel);border:1px solid var(--line);border-left:none;display:flex;align-items:center;overflow:hidden;margin-left:-8px;padding-left:22px}
+.l3-track{display:flex;gap:30px;white-space:nowrap;animation:l3 40s linear infinite;font-family:"JetBrains Mono";font-size:11px}
+@keyframes l3{to{transform:translateX(-50%)}}
+.tk{color:var(--muted)} .tk b{color:var(--ink);font-weight:500}
+.tk .w{color:var(--up)} .tk .l{color:var(--down)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span class="trophy">🏆</span><span class="gold-text">EVEDEX</span> <span class="champ">GOLDEN HOUR · WC26</span></div>
+  <nav>
+    <a class="on" href="#">Trade</a><a href="#">Affiliate</a><a href="#">Academy</a><a href="#">Competitions</a><a href="#">EVE Token</a><a href="#">Vaults</a><a href="#">More</a>
+  </nav>
+  <div class="spacer"></div>
+  <div class="chip">★ <b>11,658.26</b></div>
+  <div class="chip">IM <b style="color:#00e07a">25.3%</b> MM <b style="color:#00e07a">3.9%</b></div>
+  <div class="chip">Assets</div>
+  <div class="chip">HALK</div>
+</header>
+
+<div class="headline">
+  <div class="h-pair">
+    <div class="coin">₿</div>
+    <div><h1>BTCUSD <span class="gold-text" style="font-size:13px">200x</span></h1><small>USD PERPETUALS · KNOCKOUT LEVERAGE</small></div>
+  </div>
+  <span class="h-px">62,659.8</span>
+  <div class="h-stat">Index<b>62,683.4</b></div>
+  <div class="h-stat">24h<b class="up">+1.2%</b></div>
+  <div class="h-stat">High<b>63,233.5</b></div>
+  <div class="h-stat">Low<b>61,074.5</b></div>
+  <div class="h-stat">Vol BTC<b>3,612.23</b></div>
+  <div class="h-stat">Funding<b class="gold">0.0100% · 06:42:43</b></div>
+  <div class="h-stat">OI<b>138.4</b></div>
+</div>
+
+<div class="grid">
+  <div class="panel">
+    <div class="p-head"><span class="lbl">Main Stage — <b>BTCUSD · 1D</b></span><span class="live">On Air</span></div>
+    <div class="chartwrap">
+      <span class="replay">EXTRA TIME · 18:17 UTC+3</span>
+      <svg id="chart" viewBox="0 0 860 430" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="tf"><span>1m</span><span>5m</span><span>15m</span><span>1h</span><span>4h</span><span class="on">1d</span><span>1w</span><span style="margin-left:auto">log · auto</span></div>
+  </div>
+
+  <div class="panel">
+    <div class="p-head"><span class="lbl">Order <b>Book</b></span></div>
+    <div class="book" id="asks"></div>
+    <div class="book-last"><span class="v">↑ 62,659.8</span><small>mark 62,662.7</small></div>
+    <div class="book" id="bids"></div>
+    <div class="ratio">
+      <div class="lbl"><span>BUY 52%</span><span>48% SELL</span></div>
+      <div class="bar"><i style="flex:52;background:var(--up)"></i><i style="flex:48;background:var(--down)"></i></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="form">
+      <div class="tabs"><span class="on">Market</span><span>Limit</span><span>Stop-limit</span></div>
+      <div class="row2">
+        <div class="sel">Cross <small>▾</small></div>
+        <div class="sel">100x <small>▾</small></div>
+      </div>
+      <div class="amount"><span>Order by Qty · BTC</span><b>Max</b></div>
+      <div class="slider">
+        <div class="track"></div><div class="knob"></div>
+        <div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      </div>
+      <div class="kv"><span>Value</span><b>-- / -- USD</b></div>
+      <div class="kv"><span>Liq. Price</span><b>-- / -- USD</b></div>
+      <div class="kv"><span>Max long / short</span><b>0.011 / 0.011 BTC</b></div>
+      <div class="cta">
+        <button class="btn long">Buy / Long</button>
+        <button class="btn short">Sell / Short</button>
+      </div>
+      <div class="kv"><span>Margin Balance</span><b>35.12 USDT</b></div>
+      <div class="kv"><span>Available</span><b>26.24 USDT</b></div>
+      <div class="acct">
+        <button class="btn2 gold">Deposit</button>
+        <button class="btn2">Transfer</button>
+      </div>
+      <div class="final-card">
+        <h4 class="gold-text">ROAD TO THE FINAL</h4>
+        <p>First deposit over $500 covers trading losses — and enters you in the WC'26 golden ticket draw.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel positions">
+  <div class="p-head">
+    <span class="t on">Positions</span><span class="t">Open Orders</span><span class="t">Order History</span><span class="t">Trade History</span>
+  </div>
+  <div class="pos-empty">
+    <b>Squad not announced</b>
+    No positions found — open one to take the field.
+  </div>
+</div>
+
+<div class="lower3">
+  <span class="l3-tag">⚽ WC'26 MARKETS</span>
+  <div class="l3-body"><div class="l3-track" id="tape"></div></div>
+</div>
+
+<script>
+(function(){
+  const svg=document.getElementById('chart');
+  let seed=42; const rnd=()=> (seed=(seed*16807)%2147483647)/2147483647;
+  const n=56,W=860,H=430,pad=18;
+  let px=61480,data=[];
+  for(let i=0;i<n;i++){const drift=Math.sin(i/7)*220+(rnd()-.48)*900;const o=px,c=px+drift,h=Math.max(o,c)+rnd()*420,l=Math.min(o,c)-rnd()*420;data.push({o,c,h,l});px=c;}
+  data[n-1].c=62659.8;
+  const min=Math.min(...data.map(d=>d.l)),max=Math.max(...data.map(d=>d.h));
+  const y=v=>pad+(H-2*pad)*(1-(v-min)/(max-min)),bw=(W-2*pad)/n;
+  let s='';
+  data.forEach((d,i)=>{
+    const x=pad+i*bw+bw/2,up=d.c>=d.o,col=up?'#00e07a':'#ff3b5c';
+    s+=`<line x1="${x}" y1="${y(d.h)}" x2="${x}" y2="${y(d.l)}" stroke="${col}" stroke-width="1.2"/>`;
+    s+=`<rect x="${x-bw*0.32}" y="${y(Math.max(d.o,d.c))}" width="${bw*0.64}" height="${Math.max(2,Math.abs(y(d.o)-y(d.c)))}" fill="${col}" rx="1"/>`;
+  });
+  let pts='';
+  data.forEach((d,i)=>{const a=data.slice(Math.max(0,i-6),i+1);const m=a.reduce((q,r)=>q+r.c,0)/a.length;pts+=`${pad+i*bw+bw/2},${y(m)} `;});
+  s+=`<polyline points="${pts}" fill="none" stroke="#e8c45a" stroke-width="1.6" opacity=".9"/>`;
+  s+=`<line x1="0" y1="${y(62659.8)}" x2="${W}" y2="${y(62659.8)}" stroke="#e8c45a" stroke-dasharray="5 5" opacity=".5"/>`;
+  s+=`<text x="${W-8}" y="${y(62659.8)-6}" fill="#e8c45a" font-size="11" font-family="JetBrains Mono" text-anchor="end">62,659.8</text>`;
+  svg.innerHTML=s;
+})();
+(function(){
+  const asks=[[62686.1,8.579],[62676.7,12.704],[62674.8,12.210],[62672.9,11.297],[62671.0,10.627],[62669.1,1.033],[62667.3,0.223],[62665.4,4.093]];
+  const bids=[[62656.6,0.902],[62654.7,4.786],[62652.8,4.384],[62650.9,6.902],[62649.0,7.532],[62647.2,8.035],[62645.3,10.326],[62643.4,11.048]];
+  const mk=(rows,cls)=>rows.map(([p,q])=>`<div class="book-row ${cls}"><span class="depth" style="width:${Math.min(92,q*7)}%"></span><span class="px">${p.toLocaleString(undefined,{minimumFractionDigits:1})}</span><span class="qty">${q.toFixed(3)}</span></div>`).join('');
+  document.getElementById('asks').innerHTML=mk(asks,'ask');
+  document.getElementById('bids').innerHTML=mk(bids,'bid');
+})();
+(function(){
+  const pairs=[['BTCUSD','+1.2','w'],['ETHUSD','+0.29','w'],['WLDUSD','-1.72','l'],['SOLUSD','+1.35','w'],['CLUSD','+0.4','w'],['XAGUSD','-0.54','l'],['XRPUSD','-0.82','l'],['DOGEUSD','+0.75','w'],['ENAUSD','-2.49','l'],['BNBUSD','+1.1','w'],['HYPEUSD','-0.32','l'],['NEARUSD','-3.34','l']];
+  const html=pairs.map(([p,c,r])=>`<span class="tk"><b>${p}</b> <span class="${r}">${c}%</span></span>`).join('');
+  document.getElementById('tape').innerHTML=html+html;
+})();
+</script>
+</body>
+</html>

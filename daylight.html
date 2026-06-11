@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVEDEX — Daylight Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#101216; --soft:#3d424c; --muted:#828896; --faint:#c3c7d0;
+  --line:#e7e9ee; --blue:#2b50c8; --blue-deep:#16306e;
+  --up:#0fa968; --up-bg:#e7f7ef; --down:#e23a55; --down-bg:#fdeaee;
+  font-size:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;min-height:100vh}
+.mono{font-family:"JetBrains Mono",monospace}
+a{text-decoration:none;color:inherit}
+
+/* nav */
+header{display:flex;align-items:center;gap:20px;padding:12px 22px;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:-.02em}
+.logo .mark{width:26px;height:26px;border-radius:8px;background:var(--ink);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700}
+.prime{font-family:"JetBrains Mono";font-size:9px;letter-spacing:.16em;background:var(--blue);color:#fff;padding:3px 8px;border-radius:99px}
+nav{display:flex;gap:2px}
+nav a{padding:8px 13px;border-radius:9px;font-size:13.5px;font-weight:500;color:var(--soft)}
+nav a:hover{background:#f0f1f4;color:var(--ink)}
+nav a.on{background:#eef1fb;color:var(--blue);font-weight:600}
+.spacer{flex:1}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);padding:7px 13px;border-radius:99px;font-size:12px;color:var(--muted)}
+.chip b{color:var(--ink);font-family:"JetBrains Mono";font-weight:500}
+.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#aab8f2,#f0b7e3)}
+
+/* pair bar */
+.pairbar{display:flex;align-items:center;gap:26px;margin:16px 22px 12px;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(16,18,22,.03),0 8px 24px rgba(16,18,22,.04);flex-wrap:wrap}
+.pair{display:flex;align-items:center;gap:12px}
+.coin{width:34px;height:34px;border-radius:50%;background:#f7931a;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
+.pair h1{font-size:16px;font-weight:650;letter-spacing:-.01em}
+.pair small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.lev{font-family:"JetBrains Mono";font-size:11px;background:#eef1fb;color:var(--blue);border-radius:7px;padding:4px 9px;font-weight:600}
+.bigpx{font-family:"JetBrains Mono";font-size:26px;font-weight:600;letter-spacing:-.02em;color:var(--up)}
+.pstat{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.pstat b{display:block;font-family:"JetBrains Mono";font-size:13px;color:var(--ink);font-weight:500;margin-top:2px;text-transform:none;letter-spacing:0}
+.pstat b.up{color:var(--up)}
+
+/* grid */
+.grid{display:grid;grid-template-columns:1fr 280px 320px;gap:14px;margin:0 22px 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(16,18,22,.03),0 8px 24px rgba(16,18,22,.04);overflow:hidden}
+.c-head{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.c-head .lbl{font-family:"JetBrains Mono";font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
+.c-head .lbl::before{content:"";width:6px;height:6px;background:var(--ink);border-radius:2px}
+
+/* chart */
+.chartwrap{position:relative;height:432px;background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 54px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/107px 100%}
+.chartwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.tf{display:flex;gap:2px;padding:8px 12px;border-top:1px solid var(--line);font-family:"JetBrains Mono";font-size:10.5px;color:var(--muted)}
+.tf span{padding:5px 10px;border-radius:7px;cursor:pointer}
+.tf span.on{background:#eef1fb;color:var(--blue);font-weight:600}
+
+/* book */
+.bookhead{display:flex;justify-content:space-between;padding:8px 16px 2px;font-family:"JetBrains Mono";font-size:9.5px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+.book{font-family:"JetBrains Mono";font-size:11.5px;padding:4px 0}
+.book-row{display:flex;justify-content:space-between;padding:3.5px 16px;position:relative}
+.book-row .depth{position:absolute;right:0;top:0;bottom:0;border-radius:3px 0 0 3px}
+.book-row.ask .depth{background:var(--down-bg)} .book-row.bid .depth{background:var(--up-bg)}
+.book-row span{position:relative}
+.book-row.ask .px{color:var(--down)} .book-row.bid .px{color:var(--up)}
+.book-row .qty{color:var(--muted)}
+.book-last{display:flex;align-items:baseline;justify-content:center;gap:9px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:"JetBrains Mono"}
+.book-last .v{font-size:17px;font-weight:600;color:var(--up)}
+.book-last small{font-size:10px;color:var(--muted)}
+.ratio{padding:12px 16px}
+.ratio .bar{display:flex;height:7px;border-radius:4px;overflow:hidden;margin-top:7px;gap:2px}
+.ratio .bar i{display:block;border-radius:4px}
+.ratio .lbl{display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:9.5px;letter-spacing:.1em;color:var(--muted)}
+
+/* form */
+.form{padding:16px}
+.tabs{display:flex;gap:4px;background:#f0f1f4;padding:4px;border-radius:10px;margin-bottom:14px}
+.tabs span{flex:1;text-align:center;padding:8px 0;border-radius:8px;font-size:12.5px;font-weight:550;color:var(--muted);cursor:pointer}
+.tabs span.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(16,18,22,.1)}
+.row2{display:flex;gap:8px;margin-bottom:10px}
+.sel{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:12.5px;display:flex;justify-content:space-between;font-weight:500}
+.sel small{color:var(--faint)}
+.amount{border:1px solid var(--line);background:#fafbfc;border-radius:10px;padding:12px 13px;display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:12px;color:var(--muted);margin-bottom:12px}
+.amount b{color:var(--blue);font-weight:600;cursor:pointer}
+.slider{position:relative;height:28px;margin:0 4px 10px}
+.slider .track{position:absolute;top:12px;left:0;right:0;height:4px;background:#eceef2;border-radius:3px}
+.slider .knob{position:absolute;top:5px;left:0;width:17px;height:17px;border-radius:50%;background:var(--card);border:2px solid var(--blue);box-shadow:0 1px 4px rgba(16,18,22,.15)}
+.slider .ticks{position:absolute;top:26px;left:0;right:0;display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:8.5px;color:var(--faint)}
+.kv{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:3.5px 2px}
+.kv b{font-family:"JetBrains Mono";font-weight:500;color:var(--ink)}
+.cta{display:flex;gap:9px;margin:14px 0 8px}
+.btn{flex:1;border:none;border-radius:11px;padding:13px 0;font-size:13.5px;font-weight:650;cursor:pointer;font-family:Inter}
+.btn.long{background:linear-gradient(180deg,#15c07c,#0fa968);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 16px rgba(15,169,104,.25)}
+.btn.short{background:linear-gradient(180deg,#ee5470,#e23a55);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 16px rgba(226,58,85,.22)}
+.acct{display:flex;gap:9px;margin-top:10px}
+.btn2{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 0;font-size:12.5px;font-weight:600;cursor:pointer}
+.btn2.fill{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+.wc-card{margin-top:13px;border-radius:13px;padding:14px 16px;background:linear-gradient(135deg,#16306e,#2b50c8 70%,#6fa3e8 130%);color:#fff;position:relative;overflow:hidden}
+.wc-card::after{content:"⚽";position:absolute;right:-8px;bottom:-16px;font-size:64px;opacity:.18;transform:rotate(-12deg)}
+.wc-card h4{font-size:13px;font-weight:650;margin-bottom:3px}
+.wc-card h4 i{font-family:"Instrument Serif";font-style:italic;font-weight:400}
+.wc-card p{font-size:11px;opacity:.75;line-height:1.5}
+
+/* positions */
+.positions{margin:0 22px 14px}
+.positions .c-head span.t{font-size:13px;font-weight:550;color:var(--muted);cursor:pointer;padding:4px 2px}
+.positions .c-head span.t.on{color:var(--ink);font-weight:650;border-bottom:2px solid var(--blue)}
+.pos-empty{padding:38px 0;text-align:center}
+.pos-empty .face{width:44px;height:44px;border-radius:14px;background:#f0f1f4;display:grid;place-items:center;margin:0 auto 10px;font-size:18px}
+.pos-empty p{font-size:13px;color:var(--muted)}
+.pos-empty b{display:block;font-size:14px;color:var(--ink);font-weight:600;margin-bottom:2px}
+
+/* footer */
+.tape{display:flex;align-items:center;margin:0 22px 18px;padding:0 18px;height:42px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tape-label{font-family:"JetBrains Mono";font-size:9.5px;letter-spacing:.18em;color:var(--muted);padding-right:14px;border-right:1px solid var(--line);white-space:nowrap;text-transform:uppercase}
+.tape-track{display:flex;gap:28px;padding-left:14px;white-space:nowrap;animation:tape 40s linear infinite;font-family:"JetBrains Mono";font-size:11px}
+@keyframes tape{to{transform:translateX(-50%)}}
+.tk{color:var(--muted)} .tk b{color:var(--ink);font-weight:500}
+.tk .w{color:var(--up)} .tk .l{color:var(--down)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span class="mark">E</span>EVEDEX <span class="prime">PRIME</span></div>
+  <nav>
+    <a class="on" href="#">Trade</a><a href="#">Affiliate</a><a href="#">Academy</a><a href="#">Competitions</a><a href="#">EVE Token</a><a href="#">Vaults</a><a href="#">More</a>
+  </nav>
+  <div class="spacer"></div>
+  <div class="chip">★ <b>11,658.26</b></div>
+  <div class="chip">IM <b style="color:#0fa968">25.3%</b> · MM <b style="color:#0fa968">3.9%</b></div>
+  <div class="chip">Orders</div>
+  <div class="chip">Assets</div>
+  <div class="avatar"></div>
+</header>
+
+<div class="pairbar">
+  <div class="pair">
+    <div class="coin">₿</div>
+    <div><h1>BTCUSD <span class="lev">200x</span></h1><small>USD Perpetuals</small></div>
+  </div>
+  <span class="bigpx">62,659.8</span>
+  <div class="pstat">Index<b>62,683.4</b></div>
+  <div class="pstat">24h Change<b class="up">+745.1 · 1.2%</b></div>
+  <div class="pstat">24h High<b>63,233.5</b></div>
+  <div class="pstat">24h Low<b>61,074.5</b></div>
+  <div class="pstat">24h Vol · BTC<b>3,612.23</b></div>
+  <div class="pstat">Funding<b>0.0100% · 06:42:43</b></div>
+  <div class="pstat">OI · BTC<b>138.4</b></div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="c-head"><span class="lbl">Price Chart — BTCUSD · 1D</span></div>
+    <div class="chartwrap"><svg id="chart" viewBox="0 0 860 432" preserveAspectRatio="none"></svg></div>
+    <div class="tf"><span>1m</span><span>5m</span><span>15m</span><span>1h</span><span>4h</span><span class="on">1d</span><span>1w</span><span style="margin-left:auto">18:17 UTC+3</span></div>
+  </div>
+
+  <div class="card">
+    <div class="c-head"><span class="lbl">Order Book</span></div>
+    <div class="bookhead"><span>Price USD</span><span>Qty BTC</span></div>
+    <div class="book" id="asks"></div>
+    <div class="book-last"><span class="v">↑ 62,659.8</span><small>mark 62,662.7</small></div>
+    <div class="book" id="bids"></div>
+    <div class="ratio">
+      <div class="lbl"><span>BUY 52%</span><span>48% SELL</span></div>
+      <div class="bar"><i style="flex:52;background:var(--up)"></i><i style="flex:48;background:var(--down)"></i></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="form">
+      <div class="tabs"><span class="on">Market</span><span>Limit</span><span>Stop-limit</span></div>
+      <div class="row2">
+        <div class="sel">Cross <small>▾</small></div>
+        <div class="sel">100x <small>▾</small></div>
+      </div>
+      <div class="amount"><span>Order by Qty · BTC</span><b>Max</b></div>
+      <div class="slider">
+        <div class="track"></div><div class="knob"></div>
+        <div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      </div>
+      <div class="kv"><span>Value</span><b>-- / -- USD</b></div>
+      <div class="kv"><span>Liq. Price</span><b>-- / -- USD</b></div>
+      <div class="kv"><span>Max long / short</span><b>0.011 / 0.011 BTC</b></div>
+      <div class="cta">
+        <button class="btn long">Buy / Long</button>
+        <button class="btn short">Sell / Short</button>
+      </div>
+      <div class="kv"><span>Margin Balance</span><b>35.12 USDT</b></div>
+      <div class="kv"><span>Available Balance</span><b>26.24 USDT</b></div>
+      <div class="acct">
+        <button class="btn2 fill">Deposit</button>
+        <button class="btn2">Transfer</button>
+      </div>
+      <div class="wc-card">
+        <h4>The <i>Trading Cup</i> is on ⚽</h4>
+        <p>World Cup '26 bracket challenge — predict, trade, and win a share of 100,000 EVE.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card positions">
+  <div class="c-head">
+    <span class="t on">Positions</span><span class="t">Open Orders</span><span class="t">Order History</span><span class="t">Trade History</span>
+  </div>
+  <div class="pos-empty">
+    <div class="face">📂</div>
+    <p><b>No positions found</b>Switch to All pairs to see other trade pairs, or place your first order.</p>
+  </div>
+</div>
+
+<div class="tape">
+  <span class="tape-label">Markets</span>
+  <div class="tape-track" id="tape"></div>
+</div>
+
+<script>
+(function(){
+  const svg=document.getElementById('chart');
+  let seed=42; const rnd=()=> (seed=(seed*16807)%2147483647)/2147483647;
+  const n=56,W=860,H=432,pad=18;
+  let px=61480,data=[];
+  for(let i=0;i<n;i++){const drift=Math.sin(i/7)*220+(rnd()-.48)*900;const o=px,c=px+drift,h=Math.max(o,c)+rnd()*420,l=Math.min(o,c)-rnd()*420;data.push({o,c,h,l});px=c;}
+  data[n-1].c=62659.8;
+  const min=Math.min(...data.map(d=>d.l)),max=Math.max(...data.map(d=>d.h));
+  const y=v=>pad+(H-2*pad)*(1-(v-min)/(max-min)),bw=(W-2*pad)/n;
+  let s='';
+  // area fill under close line for softer light look
+  let area=`M ${pad} ${y(data[0].c)} `;
+  data.forEach((d,i)=>{area+=`L ${pad+i*bw+bw/2} ${y(d.c)} `;});
+  area+=`L ${W-pad} ${H-pad} L ${pad} ${H-pad} Z`;
+  s+=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b50c8" stop-opacity=".18"/><stop offset="1" stop-color="#2b50c8" stop-opacity="0"/></linearGradient></defs>`;
+  s+=`<path d="${area}" fill="url(#g)"/>`;
+  data.forEach((d,i)=>{
+    const x=pad+i*bw+bw/2,up=d.c>=d.o,col=up?'#0fa968':'#e23a55';
+    s+=`<line x1="${x}" y1="${y(d.h)}" x2="${x}" y2="${y(d.l)}" stroke="${col}" stroke-width="1.1"/>`;
+    s+=`<rect x="${x-bw*0.3}" y="${y(Math.max(d.o,d.c))}" width="${bw*0.6}" height="${Math.max(2,Math.abs(y(d.o)-y(d.c)))}" fill="${col}" rx="1.5"/>`;
+  });
+  s+=`<line x1="0" y1="${y(62659.8)}" x2="${W}" y2="${y(62659.8)}" stroke="#2b50c8" stroke-dasharray="4 5" opacity=".55"/>`;
+  s+=`<text x="${W-8}" y="${y(62659.8)-7}" fill="#2b50c8" font-size="11" font-family="JetBrains Mono" font-weight="600" text-anchor="end">62,659.8</text>`;
+  svg.innerHTML=s;
+})();
+(function(){
+  const asks=[[62686.1,8.579],[62676.7,12.704],[62674.8,12.210],[62672.9,11.297],[62671.0,10.627],[62669.1,1.033],[62667.3,0.223],[62665.4,4.093]];
+  const bids=[[62656.6,0.902],[62654.7,4.786],[62652.8,4.384],[62650.9,6.902],[62649.0,7.532],[62647.2,8.035],[62645.3,10.326],[62643.4,11.048]];
+  const mk=(rows,cls)=>rows.map(([p,q])=>`<div class="book-row ${cls}"><span class="depth" style="width:${Math.min(92,q*7)}%"></span><span class="px">${p.toLocaleString(undefined,{minimumFractionDigits:1})}</span><span class="qty">${q.toFixed(3)}</span></div>`).join('');
+  document.getElementById('asks').innerHTML=mk(asks,'ask');
+  document.getElementById('bids').innerHTML=mk(bids,'bid');
+})();
+(function(){
+  const pairs=[['BTCUSD','+1.2','w'],['ETHUSD','+0.29','w'],['WLDUSD','-1.72','l'],['SOLUSD','+1.35','w'],['CLUSD','+0.4','w'],['XAGUSD','-0.54','l'],['XRPUSD','-0.82','l'],['DOGEUSD','+0.75','w'],['ENAUSD','-2.49','l'],['BNBUSD','+1.1','w'],['HYPEUSD','-0.32','l'],['NEARUSD','-3.34','l']];
+  const html=pairs.map(([p,c,r])=>`<span class="tk"><b>${p}</b> <span class="${r}">${c}%</span></span>`).join('');
+  document.getElementById('tape').innerHTML=html+html;
+})();
+</script>
+</body>
+</html>
